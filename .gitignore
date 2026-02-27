@@ -1,5 +1,6 @@
 .env
 .env.txt
+testapi.py
 
 phish_guardian_lib/screenshots/
 phish_guardian_lib/__pycache__/

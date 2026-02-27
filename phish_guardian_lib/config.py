@@ -2,10 +2,14 @@ import os
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-# Load environment variables from .env file
 load_dotenv()
 
-# Initialize the Gemini LLM
-# This single instance will be imported and used by all agents.
-# Updated to use the Gemini-2.0-Flash model.
-llm = ChatGoogleGenerativeAI(model="gemini-2.0-flash", temperature=0)
+api_key = os.getenv("GOOGLE_API_KEY")
+
+print("Loaded API Key:", "YES" if api_key else "NO")  # temporary debug
+
+llm = ChatGoogleGenerativeAI(
+    model="gemini-2.5-flash",
+    temperature=0,
+    google_api_key=api_key
+)
